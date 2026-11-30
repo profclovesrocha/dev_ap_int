@@ -1,0 +1,306 @@
+/* Vivi — estilos isolados do assistente virtual do VIVA */
+
+.vivi-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: #54245f;
+  box-shadow: 0 8px 28px rgba(45, 22, 57, .24);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease;
+}
+
+.vivi-launcher[hidden] {
+  display: none;
+}
+
+.vivi-launcher:hover {
+  background: #3e1948;
+  transform: translateY(-2px);
+}
+
+.vivi-launcher:focus-visible,
+.vivi-panel button:focus-visible,
+.vivi-panel a:focus-visible,
+.vivi-panel input:focus-visible {
+  outline: 3px solid #e6b94e;
+  outline-offset: 3px;
+}
+
+.vivi-launcher__icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.16);
+  font-size: 17px;
+}
+
+.vivi-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 90px;
+  z-index: 901;
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100vw - 32px));
+  height: min(590px, calc(100dvh - 120px));
+  min-height: 360px;
+  overflow: hidden;
+  border: 1px solid #e8ddec;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 60px rgba(38, 20, 47, .22);
+  color: #302638;
+  font-family: inherit;
+}
+
+.vivi-panel[hidden] {
+  display: none;
+}
+
+.vivi-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  color: #fff;
+  background: linear-gradient(125deg, #54245f, #79518a);
+}
+
+.vivi-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.17);
+  font-size: 21px;
+}
+
+.vivi-header__text {
+  min-width: 0;
+  flex: 1;
+}
+
+.vivi-header__text strong {
+  display: block;
+  font-size: 15px;
+}
+
+.vivi-header__text span {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  opacity: .86;
+}
+
+.vivi-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: rgba(255,255,255,.14);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.vivi-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 18px 14px;
+  background: #fcf9fd;
+  overscroll-behavior: contain;
+}
+
+.vivi-message {
+  max-width: 88%;
+  padding: 11px 13px;
+  border-radius: 15px;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.vivi-message--bot {
+  align-self: flex-start;
+  border: 1px solid #eee5f1;
+  border-bottom-left-radius: 5px;
+  background: #fff;
+}
+
+.vivi-message--user {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  color: #fff;
+  background: #654174;
+}
+
+.vivi-message p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.vivi-message__services {
+  display: grid;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.vivi-service {
+  padding: 10px;
+  border: 1px solid #eadfed;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.vivi-service strong {
+  display: block;
+  color: #4c2859;
+  font-size: 12px;
+}
+
+.vivi-service span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #5e5663;
+}
+
+.vivi-service a {
+  display: inline-block;
+  margin-top: 7px;
+  color: #5a2d6a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.vivi-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.vivi-links a,
+.vivi-suggestions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 7px 10px;
+  border: 1px solid #dfcfe5;
+  border-radius: 999px;
+  color: #54245f;
+  background: #f8f1fa;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.vivi-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 0 14px 12px;
+  background: #fcf9fd;
+}
+
+.vivi-suggestions button {
+  cursor: pointer;
+}
+
+.vivi-suggestions button:hover,
+.vivi-links a:hover {
+  background: #eee1f2;
+}
+
+.vivi-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #eee5f1;
+  background: #fff;
+}
+
+.vivi-form input {
+  min-width: 0;
+  flex: 1;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid #ded4e2;
+  border-radius: 12px;
+  color: #302638;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.vivi-form button {
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: #54245f;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.vivi-form button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.vivi-disclaimer {
+  padding: 0 14px 10px;
+  color: #746c78;
+  background: #fff;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+@media (max-width: 560px) {
+  .vivi-launcher {
+    right: 14px;
+    bottom: 14px;
+    min-height: 50px;
+    padding: 0 15px;
+  }
+
+  .vivi-panel {
+    inset: auto 8px 8px;
+    width: auto;
+    height: min(78dvh, 650px);
+    min-height: 340px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivi-launcher {
+    transition: none;
+  }
+}

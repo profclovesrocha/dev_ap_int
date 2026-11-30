@@ -1,0 +1,107 @@
+# VIVA — Cidade que Protege
+
+## Sobre o projeto
+
+O **VIVA — Cidade que Protege** é uma plataforma web desenvolvida como projeto acadêmico do curso de Análise e Desenvolvimento de Sistemas.
+
+A proposta é contribuir para uma cidade mais segura, oferecendo informações sobre serviços de apoio, orientações sobre direitos e canais de atendimento, além de permitir o registro e o acompanhamento de problemas urbanos que podem afetar a segurança da população.
+
+O projeto tem como foco a cidade do Recife — PE, com atenção especial à proteção das mulheres, meninas e adolescentes.
+
+## Funcionalidades
+
+- **Início:** apresentação da plataforma e acesso às principais funcionalidades.
+- **Serviços de apoio:** consulta a instituições e serviços de atendimento.
+- **Orientações:** informações sobre direitos, formas de violência e onde buscar ajuda.
+- **Meninas e adolescentes:** orientações e canais de proteção voltados a esse público.
+- **Registrar problema:** formulário para comunicar problemas urbanos, como iluminação pública inadequada.
+- **Acompanhar registro:** consulta do andamento de registros por meio de protocolo.
+- **Chatbot:** assistente virtual para ajudar na navegação e encontrar informações disponíveis na plataforma.
+
+## Tecnologias utilizadas
+
+- HTML5
+- CSS3
+- JavaScript
+- Node.js
+- Express
+- SQLite
+
+## Estrutura do projeto
+
+```text
+viva/
+├── backend/
+│   ├── src/
+│   │   ├── database/
+│   │   ├── routes/
+│   │   ├── utils/
+│   │   └── server.js
+│   ├── data/
+│   └── package.json
+│
+├── frontend/
+│   ├── css/
+│   ├── js/
+│   ├── index.html
+│   ├── servicos.html
+│   ├── orientacoes.html
+│   ├── menores.html
+│   ├── registrar.html
+│   └── acompanhar.html
+│
+└── README.md
+```
+
+## Como executar o projeto
+
+### 1. Pré-requisitos
+
+- Node.js instalado.
+- npm instalado.
+
+### 2. Instalar as dependências
+
+Abra o terminal na pasta `backend` e execute:
+
+```bash
+npm install
+```
+
+### 3. Iniciar o servidor
+
+Ainda na pasta `backend`, execute:
+
+```bash
+npm start
+```
+
+### 4. Acessar a plataforma
+
+Com o servidor em execução, acesse no navegador:
+
+```text
+http://localhost:3000
+```
+
+## API
+
+O backend disponibiliza rotas para as funcionalidades da plataforma, incluindo:
+
+- `/api/servicos` — acesso aos serviços cadastrados.
+- `/api/registros` — operações relacionadas aos registros.
+- `/api/chatbot` — comunicação com o assistente virtual.
+
+## Observação
+
+O VIVA é um projeto acadêmico e não representa um canal oficial de atendimento dos órgãos públicos. Os registros realizados na plataforma são destinados à demonstração das funcionalidades do projeto e não substituem os canais oficiais de emergência ou denúncia.
+
+Em situações de emergência, procure os canais oficiais de atendimento.
+
+## Objetivo
+
+Promover o acesso à informação, facilitar a localização de serviços de apoio e incentivar a participação da população na identificação de problemas urbanos que afetam a segurança da cidade.
+
+---
+
+**Projeto acadêmico — Análise e Desenvolvimento de Sistemas.**

@@ -1,0 +1,471 @@
+
+/* VIVA — Página de serviços de apoio */
+
+.pagina-servicos {
+  --servicos-superficie: #FFFFFF;
+  --servicos-sombra: 0 5px 24px rgba(75, 27, 85, 0.06);
+}
+
+
+/* Hero */
+
+.servicos-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    var(--fundo) 0%,
+    #F6EDED 40%,
+    #EFE5F6 100%
+  );
+}
+
+.servicos-hero__interno {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  min-height: 23rem;
+  padding-block: 3rem;
+}
+
+.servicos-hero__texto {
+  position: relative;
+  z-index: 2;
+  border-left: 5px solid var(--amarelo);
+  padding-left: 1.5rem;
+}
+
+.servicos-eyebrow {
+  color: var(--primaria);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.servicos-hero h1 {
+  margin: 0.5rem 0 1rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.15;
+  color: var(--titulo);
+  font-weight: 800;
+}
+
+.servicos-hero p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+}
+
+.servicos-hero__arte {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(60%, 65rem);
+
+  background: url("../img/servicos-hero.webp")
+              right bottom / cover no-repeat;
+
+  mix-blend-mode: multiply;
+  pointer-events: none;
+
+ -webkit-mask-image: linear-gradient(
+  90deg,
+  transparent 0%,
+  #000 20%,
+  #000 94%,
+  transparent 100%
+);
+
+mask-image: linear-gradient(
+  90deg,
+  transparent 0%,
+  #000 20%,
+  #000 94%,
+  transparent 100%
+);
+}
+
+
+/* Conteúdo principal */
+
+.servicos-conteudo {
+  padding-block: 3rem 4rem;
+}
+
+.servicos-introducao {
+  margin-bottom: 1.5rem;
+}
+
+.servicos-introducao h2 {
+  margin: 0 0 0.4rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--titulo);
+}
+
+.servicos-introducao p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+/* Pesquisa */
+
+.servicos-pesquisa {
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: var(--lilas-claro);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-lg);
+}
+
+.servicos-pesquisa label {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-weight: 700;
+  color: var(--titulo);
+}
+
+.servicos-campo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-inline: 1rem;
+  background: var(--servicos-superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-sm);
+  color: var(--texto-suave);
+}
+
+.servicos-campo:focus-within {
+  outline: 2px solid var(--primaria-hover);
+  outline-offset: 2px;
+}
+
+.servicos-campo input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0.8rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+}
+
+.servicos-campo input:focus {
+  outline: none;
+}
+
+.servicos-campo input::placeholder {
+  color: var(--texto-suave);
+}
+
+/* Filtros */
+
+.servicos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.servicos-filtro {
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 2rem;
+  background: var(--servicos-superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.servicos-filtro:hover {
+  background: var(--lilas);
+}
+
+.servicos-filtro[aria-pressed="true"] {
+  background: var(--primaria);
+  border-color: var(--primaria);
+  color: var(--sobre-primaria);
+}
+
+/* Contador */
+
+.servicos-resultados {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+}
+
+#contador-servicos {
+  margin: 0;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.servicos-limpar {
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--titulo);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Grid e cards */
+
+.servicos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.servico-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-lg);
+  background: var(--servicos-superficie);
+  box-shadow: var(--servicos-sombra);
+  overflow-wrap: anywhere;
+}
+
+.servico-card__topo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.servico-card__icone {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--raio-sm);
+  background: var(--lilas);
+  color: var(--titulo);
+}
+
+.servico-card__categoria {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.servico-card h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--titulo);
+}
+
+.servico-card__descricao {
+  margin: 0 0 1rem;
+  color: var(--texto-suave);
+  font-size: 0.925rem;
+}
+
+.servico-card__dados {
+  margin: 0 0 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--borda);
+}
+
+.servico-card__dados dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.servico-card__dados dd {
+  margin: 0.15rem 0 0.8rem;
+  font-size: 0.9rem;
+}
+
+.servico-card__rodape {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.servico-card__fonte {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-sm);
+  background: var(--lilas-claro);
+  color: var(--titulo);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.servico-card__fonte:hover {
+  background: var(--lilas);
+}
+
+/* Estados da interface */
+
+.servicos-estado {
+  padding: 3rem 1rem;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio-lg);
+  text-align: center;
+  background: var(--servicos-superficie);
+}
+
+.servicos-estado[hidden],
+#tentar-novamente[hidden] {
+  display: none;
+}
+
+/* Aviso de emergência */
+
+.servicos-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--lilas);
+  border-left: 5px solid var(--amarelo);
+  border-radius: var(--raio-md);
+}
+
+.servicos-aviso h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  color: var(--titulo);
+}
+
+.servicos-aviso p {
+  margin: 0.5rem 0;
+  color: var(--texto);
+}
+
+.servicos-aviso a {
+  font-weight: 800;
+}
+
+/* Responsividade */
+
+@media (max-width: 65rem) {
+  .servicos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 42rem) {
+  .servicos-grid,
+  .servicos-hero__interno {
+    grid-template-columns: 1fr;
+  }
+
+  .servicos-hero__arte {
+    display: none;
+  }
+
+  .servicos-hero__interno {
+    min-height: auto;
+    padding-block: 2rem;
+  }
+
+  .servicos-hero__texto {
+    padding-left: 1rem;
+  }
+
+  .servicos-conteudo {
+    padding-block: 2rem;
+  }
+
+  .servico-card {
+    padding: 1.25rem;
+  }
+}
+
+/* Alto contraste */
+
+html.alto-contraste .pagina-servicos {
+  --servicos-superficie: #000;
+  --servicos-sombra: none;
+}
+
+html.alto-contraste .servicos-eyebrow {
+  color: var(--amarelo);
+}
+
+html.alto-contraste .servicos-filtro[aria-pressed="true"] {
+  background: var(--amarelo);
+  color: #000;
+  border-color: var(--amarelo);
+}
+
+html.alto-contraste .servicos-hero__arte {
+  display: none;
+}
+
+html.alto-contraste .servicos-campo:focus-within {
+  outline-color: var(--amarelo);
+}
+
+/* Refinamento responsivo do hero */
+
+@media (max-width: 56rem) {
+  .servicos-hero__interno {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    min-height: auto;
+    padding-block: 2rem 0;
+  }
+
+  .servicos-hero__arte {
+    display: block;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 2 / 1;
+    background-position: center bottom;
+
+    -webkit-mask-image: linear-gradient(
+      180deg, transparent 0%, #000 20%
+    );
+
+    mask-image: linear-gradient(
+      180deg, transparent 0%, #000 20%
+    );
+  }
+}
+
+/* Preservação do alto contraste */
+
+html.alto-contraste .servicos-hero {
+  background: #000;
+}
+
+html.alto-contraste .servicos-hero__arte {
+  display: none;
+}

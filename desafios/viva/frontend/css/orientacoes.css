@@ -1,0 +1,336 @@
+/* VIVA — Página de Orientações */
+
+.pagina-orientacoes {
+  --orientacoes-superficie: #FFFFFF;
+  --orientacoes-sombra: 0 5px 24px rgba(75, 27, 85, 0.06);
+}
+
+
+/* Hero */
+
+.orientacoes-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    var(--fundo) 0%,
+    #F6EDED 40%,
+    #EFE5F6 100%
+  );
+}
+
+.orientacoes-hero__interno {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  min-height: 23rem;
+  padding-block: 3rem;
+}
+
+.orientacoes-hero__texto {
+  position: relative;
+  z-index: 2;
+  border-left: 5px solid var(--amarelo);
+  padding-left: 1.5rem;
+}
+
+.orientacoes-eyebrow {
+  color: var(--primaria);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.orientacoes-hero h1 {
+  margin: 0.5rem 0 1rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.15;
+  color: var(--titulo);
+  font-weight: 800;
+}
+
+.orientacoes-hero p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+}
+
+.orientacoes-hero__arte {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(60%, 65rem);
+
+  background: url("../img/orientacoes-hero.webp")
+              right center / cover no-repeat;
+
+  mix-blend-mode: multiply;
+  pointer-events: none;
+
+  -webkit-mask-image: linear-gradient(
+    90deg, transparent 0%, #000 35%, #000 100%
+  );
+
+  mask-image: linear-gradient(
+    90deg, transparent 0%, #000 35%, #000 100%
+  );
+}
+
+
+/* Seções */
+
+.orientacoes-conteudo {
+  padding-block: 3rem 4rem;
+}
+
+.orientacoes-secao {
+  margin-bottom: 3.5rem;
+}
+
+.orientacoes-secao h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--titulo);
+}
+
+.orientacoes-secao > p {
+  max-width: 48rem;
+  margin: 0 0 1.5rem;
+  color: var(--texto);
+}
+
+.orientacoes-destaque {
+  max-width: 48rem;
+  padding: 1.5rem;
+  background: var(--lilas);
+  border-left: 5px solid var(--amarelo);
+  border-radius: var(--raio-md);
+}
+
+.orientacoes-destaque p {
+  margin: 0;
+  color: var(--texto);
+  font-size: 1.1rem;
+}
+
+/* Cards das formas de violência */
+
+.orientacoes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.orientacao-card {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--borda);
+  border-top: 5px solid var(--primaria);
+  border-radius: var(--raio-lg);
+  background: var(--orientacoes-superficie);
+  box-shadow: var(--orientacoes-sombra);
+  overflow-wrap: anywhere;
+}
+
+.orientacao-card h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: var(--titulo);
+}
+
+.orientacao-card p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* Canais de ajuda */
+
+.orientacoes-canais {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.canal-card {
+  padding: 1.75rem;
+  border: 1px solid var(--borda);
+  border-top: 5px solid var(--primaria);
+  border-radius: var(--raio-lg);
+  background: var(--orientacoes-superficie);
+  box-shadow: var(--orientacoes-sombra);
+}
+
+.canal-card--urgente {
+  border-top-color: var(--vinho);
+}
+
+.canal-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.canal-card__numero {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--titulo);
+  text-decoration: none;
+}
+
+.canal-card__numero:hover {
+  text-decoration: underline;
+}
+
+.canal-card p {
+  margin: 0;
+  color: var(--texto);
+}
+
+/* Fonte oficial */
+
+.orientacoes-fonte {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.orientacoes-fonte a {
+  font-weight: 700;
+  color: var(--titulo);
+}
+
+/* Chamada para a página de serviços */
+
+.orientacoes-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  padding: 1.75rem;
+  background: var(--lilas-claro);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-lg);
+}
+
+.orientacoes-cta h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.35rem;
+}
+
+.orientacoes-cta p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+/* Responsividade */
+
+@media (max-width: 65rem) {
+  .orientacoes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 42rem) {
+  .orientacoes-grid,
+  .orientacoes-canais,
+  .orientacoes-hero__interno {
+    grid-template-columns: 1fr;
+  }
+
+  .orientacoes-hero__arte {
+    display: none;
+  }
+
+  .orientacoes-hero__interno {
+    min-height: auto;
+    padding-block: 2rem;
+  }
+
+  .orientacoes-hero__texto {
+    padding-left: 1rem;
+  }
+
+  .orientacoes-conteudo {
+    padding-block: 2rem;
+  }
+
+  .orientacoes-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Alto contraste */
+
+html.alto-contraste .pagina-orientacoes {
+  --orientacoes-superficie: #000;
+  --orientacoes-sombra: none;
+}
+
+html.alto-contraste .orientacoes-eyebrow {
+  color: var(--amarelo);
+}
+
+html.alto-contraste .orientacoes-hero__arte {
+  display: none;
+}
+
+html.alto-contraste .orientacao-card,
+html.alto-contraste .canal-card {
+  border-top-color: var(--amarelo);
+}
+
+/* Refinamento responsivo do hero */
+
+@media (max-width: 56rem) {
+  .orientacoes-hero__interno {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    min-height: auto;
+    padding-block: 2rem 0;
+  }
+
+  .orientacoes-hero__arte {
+    display: block;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 2 / 1;
+    background-position: center;
+
+    -webkit-mask-image: linear-gradient(
+      180deg, transparent 0%, #000 20%
+    );
+
+    mask-image: linear-gradient(
+      180deg, transparent 0%, #000 20%
+    );
+  }
+}
+
+html.alto-contraste .orientacoes-hero {
+  background: #000;
+}
+
+html.alto-contraste .orientacoes-hero__arte {
+  display: none;
+}

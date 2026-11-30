@@ -1,169 +1,211 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Conheça a rede de serviços de proteção, acolhimento e orientação para mulheres, meninas e adolescentes.">
+
   <title>Serviços de apoio — VIVA</title>
-  <link rel="stylesheet" href="css/base.css">
-  <script src="js/saida-rapida.js" defer></script>
+
+  <link rel="stylesheet" href="css/viva.css">
+  <link rel="stylesheet" href="css/servicos.css">
+
+  <script src="js/layout.js" defer></script>
+  <script src="js/servicos.js" defer></script>
+  <link rel="stylesheet" href="css/chatbot.css">
 </head>
+
 <body>
-  
-  <header>
-    <h1>VIVA — Cidade que Protege</h1>
-    <p><strong>Em emergência:</strong> 190 (Polícia) · 180 (Central de Atendimento à Mulher)</p>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="servicos.html" aria-current="page">Serviços de apoio</a></li>
-        <li><a href="orientacoes.html">Orientações</a></li>
-        <li><a href="menores.html">Meninas e adolescentes</a></li>
-        <li><a href="registrar.html">Registrar um problema</a></li>
-        <li><a href="acompanhar.html">Acompanhar</a></li>
-      </ul>
-    </nav>
-  </header>
 
-<main class="pagina-servicos">
-  <h2>Serviços de apoio</h2>
+  <a class="pular-conteudo" href="#conteudo">
+    Pular para o conteúdo
+  </a>
 
-  <p>
-    Encontre serviços de proteção, acolhimento, orientação
-    e assistência para mulheres, crianças e adolescentes.
-  </p>
+  <noscript>
+    <p class="aviso-noscript">
+      Ative o JavaScript para consultar os serviços.
+      Em caso de emergência, ligue 190.
+    </p>
+  </noscript>
 
-  <section>
-    <h3>Atendimento policial</h3>
+  <header id="topo"></header>
 
-    <article class="servico-card">
-      <h4>1ª Delegacia Especializada da Mulher – Recife</h4>
-      <p><strong>Bairro:</strong> Santo Amaro</p>
-      <p><strong>Endereço:</strong> Rua do Pombal, s/n, Praça do Campo Santo</p>
-      <p><strong>Telefone:</strong> (81) 3184-3352</p>
-      <p><strong>Horário:</strong> Plantão 24 horas, todos os dias</p>
-      <p>Atendimento a mulheres em situação de violência, registro de boletins de ocorrência e solicitação de medidas protetivas.</p>
-    </article>
-  </section>
+  <main id="conteudo" class="pagina-servicos">
 
-  <section>
-    <h3>Apoio psicológico e social</h3>
+    <section class="servicos-hero">
+      <div class="container servicos-hero__interno">
 
-    <article class="servico-card">
-      <h4>2º Centro de Referência Clarice Lispector</h4>
-      <p><strong>Bairro:</strong> Santo Amaro</p>
-      <p><strong>Endereço:</strong> Rua Dr. Silva Ferreira, 122</p>
-      <p><strong>Telefone:</strong> (81) 3355-9495</p>
-      <p><strong>Horário:</strong> Todos os dias, 24 horas</p>
-      <p>Acolhimento e orientação gratuitos para mulheres em situação de violência, com equipe multidisciplinar e possibilidade de abrigamento emergencial.</p>
-    </article>
+        <div class="servicos-hero__texto">
+          <span class="servicos-eyebrow">
+            REDE DE PROTEÇÃO
+          </span>
 
-    <article class="servico-card">
-      <h4>3º Centro de Atenção à Mulher Vítima de Violência Sony Santos</h4>
-      <p><strong>Bairro:</strong> Curado</p>
-      <p><strong>Endereço:</strong> Rodovia BR-101, 485, anexo ao Hospital da Mulher do Recife</p>
-      <p><strong>Telefone:</strong> (81) 2011-0118</p>
-      <p><strong>Horário:</strong> Todos os dias, 24 horas</p>
-      <p>Serviço de saúde para vítimas de violência física, sexual e psicológica, com equipe multiprofissional.</p>
-    </article>
-  </section>
+          <h1>Você não está sozinha.</h1>
 
-  <section>
-    <h3>Orientação e acolhimento</h3>
+          <p>
+            Encontre serviços de acolhimento, proteção,
+            orientação e assistência para mulheres,
+            meninas e adolescentes.
+          </p>
+        </div>
 
-    <article class="servico-card">
-      <h4>4º SER Clarice Lispector – Zona Sul</h4>
-      <p><strong>Bairro:</strong> Areias</p>
-      <p><strong>Endereço:</strong> Avenida Recife, 700</p>
-      <p><strong>Telefone:</strong> (81) 3355-9823</p>
-      <p><strong>Horário:</strong> Todos os dias, das 7h às 19h</p>
-      <p>Acolhimento inicial e orientação para mulheres em situação de violência doméstica, familiar e sexista.</p>
-    </article>
+        <div class="servicos-hero__arte"
+             aria-hidden="true">
+        </div>
 
-    <article class="servico-card">
-      <h4>5º SER Clarice Lispector – Zona Norte</h4>
-      <p><strong>Bairro:</strong> Casa Amarela</p>
-      <p><strong>Endereço:</strong> Rua Padre Lemos, 675</p>
-      <p><strong>Telefone:</strong> Liga Mulher: 0800 281 0107</p>
-      <p><strong>Horário:</strong> Todos os dias, das 7h às 19h</p>
-      <p>Acolhimento e orientação de mulheres em situação de violência doméstica e sexista.</p>
-    </article>
+      </div>
+    </section>
 
-    <article class="servico-card">
-      <h4>6º Casa Empodera Mulher</h4>
-      <p><strong>Bairro:</strong> Santo Amaro</p>
-      <p><strong>Endereço:</strong> Rua Bernardo Guimarães, 470</p>
-      <p><strong>Telefone:</strong> (81) 3355-3178</p>
-      <p><strong>Horário:</strong> Segunda a sexta, das 8h às 17h</p>
-      <p>Equipamento da rede municipal de enfrentamento à violência contra a mulher.</p>
-    </article>
+    <section class="container servicos-conteudo"
+             aria-labelledby="titulo-rede">
 
-    <article class="servico-card">
-      <h4>7º Núcleo de Apoio à Mulher – MPPE</h4>
-      <p><strong>Bairro:</strong> Santo Amaro</p>
-      <p><strong>Endereço:</strong> Avenida Visconde de Suassuna, 99, salas B-04/05</p>
-      <p><strong>Telefone:</strong> (81) 99230-5441</p>
-      <p><strong>Horário:</strong> segunda a sexta-feira, das 8h às 14h</p>
-      <p>Atua no enfrentamento à violência e à discriminação contra mulheres.</p>
-    </article>
+      <div class="servicos-introducao">
+        <h2 id="titulo-rede">Encontre apoio</h2>
+        <p>
+          Consulte a rede de atendimento do Recife,
+          de Pernambuco e os canais nacionais.
+        </p>
+      </div>
 
-    <article class="servico-card">
-      <h4>8º Ouvidoria da Mulher de Pernambuco</h4>
-      <p><strong>Bairro:</strong> Bairro do Recife</p>
-      <p><strong>Endereço:</strong> Avenida Cais do Apolo, 222, 3º andar</p>
-      <p><strong>Telefone:</strong> 0800 281 8187</p>
-      <p><strong>Horário:</strong> Teleatendimento 24 horas, todos os dias</p>
-      <p>Canal gratuito de atendimento e orientação para mulheres.</p>
-    </article>
+      <div class="servicos-pesquisa">
 
-    <article class="servico-card">
-      <h4>9º Ligue 180 – Central de Atendimento à Mulher</h4>
-      <p><strong>Atendimento:</strong> Nacional e remoto</p>
-      <p><strong>Telefone:</strong> 180</p>
-      <p><strong>WhatsApp:</strong> (61) 9610-0180</p>
-      <p><strong>Horário:</strong> Todos os dias, 24 horas</p>
-      <p>Serviço gratuito de orientação e encaminhamento de denúncias de violência contra mulheres.</p>
-    </article>
-  </section>
+        <label for="busca-servicos">
+          O que você procura?
+        </label>
 
-  <section>
-    <h3>Assistência jurídica</h3>
+        <div class="servicos-campo">
+          <svg class="icone" viewBox="0 0 24 24"
+               aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
 
-    <article class="servico-card">
-      <h4>10º NUDEM – Defensoria Pública de Pernambuco</h4>
-      <p><strong>Bairro:</strong> Boa Vista</p>
-      <p><strong>Endereço:</strong> Avenida Manoel Borba, 640, Edifício Empresarial Progresso, 6º andar</p>
-      <p><strong>Telefone:</strong> (81) 99488-3765</p>
-      <p><strong>Horário:</strong> Das 8h às 16h</p>
-      <p>Assistência jurídica gratuita para mulheres vítimas de violência doméstica e familiar que não podem pagar advogado.</p>
-    </article>
-  </section>
+          <input
+            type="search"
+            id="busca-servicos"
+            placeholder="Busque por nome, bairro ou atendimento"
+            autocomplete="off"
+          >
+        </div>
 
-  <section>
-    <h3>Proteção de crianças e adolescentes</h3>
+        <div class="servicos-filtros"
+             role="group"
+             aria-label="Filtrar por categoria">
 
-    <article class="servico-card">
-      <h4>11º Conselho Tutelar do Recife</h4>
-      <p><strong>Bairro:</strong> Boa Vista</p>
-      <p><strong>Endereço:</strong> Rua Gervásio Pires, 829</p>
-      <p><strong>Telefone:</strong> (81) 3355-9874 / (81) 3355-9875</p>
-      <p><strong>Plantão:</strong> (81) 99488-6829</p>
-      <p><strong>Horário:</strong> Plantão noturno e 24 horas nos fins de semana e feriados.</p>
-      <p>Órgão responsável por zelar pelo cumprimento dos direitos de crianças e adolescentes.</p>
-    </article>
+          <button type="button"
+                  class="servicos-filtro"
+                  data-categoria="todos"
+                  aria-pressed="true">
+            Todos
+          </button>
 
-    <article class="servico-card">
-      <h4>12º Disque 100 – Disque Direitos Humanos</h4>
-      <p><strong>Atendimento:</strong> Nacional e remoto</p>
-      <p><strong>Telefone:</strong> 100</p>
-      <p><strong>Horário:</strong> Todos os dias, 24 horas</p>
-      <p>Canal gratuito para denúncias de violações de direitos humanos, incluindo violência contra crianças e adolescentes.</p>
-    </article>
-  </section>
-</main>
+          <button type="button"
+                  class="servicos-filtro"
+                  data-categoria="policial"
+                  aria-pressed="false">
+            Atendimento policial
+          </button>
 
+          <button type="button"
+                  class="servicos-filtro"
+                  data-categoria="psicossocial"
+                  aria-pressed="false">
+            Apoio psicológico e social
+          </button>
 
-  <footer>
-    <p>Projeto acadêmico — UNINASSAU Olinda, 2026.2.</p>
-  </footer>
+          <button type="button"
+                  class="servicos-filtro"
+                  data-categoria="acolhimento"
+                  aria-pressed="false">
+            Orientação e acolhimento
+          </button>
+
+          <button type="button"
+                  class="servicos-filtro"
+                  data-categoria="juridico"
+                  aria-pressed="false">
+            Assistência jurídica
+          </button>
+
+          <button type="button"
+                  class="servicos-filtro"
+                  data-categoria="infantojuvenil"
+                  aria-pressed="false">
+            Crianças e adolescentes
+          </button>
+
+        </div>
+      </div>
+
+      <div class="servicos-resultados">
+
+        <p id="contador-servicos"
+           role="status"
+           aria-live="polite">
+          Carregando serviços...
+        </p>
+
+        <button type="button"
+                id="limpar-filtros"
+                class="servicos-limpar">
+          Limpar filtros
+        </button>
+
+      </div>
+
+      <div id="lista-servicos"
+           class="servicos-grid"
+           aria-busy="true">
+      </div>
+
+      <div id="estado-servicos"
+           class="servicos-estado"
+           hidden>
+
+        <p id="mensagem-servicos"></p>
+
+        <button type="button"
+                id="tentar-novamente"
+                class="botao botao--primario"
+                hidden>
+          Tentar novamente
+        </button>
+
+      </div>
+
+      <aside class="servicos-aviso">
+
+        <svg class="icone" aria-hidden="true">
+          <use href="#i-telefone"></use>
+        </svg>
+
+        <div>
+          <h2>Precisa de ajuda imediata?</h2>
+
+          <p>
+            Em situação de risco imediato, ligue
+            <a href="tel:190">190</a>.
+            Para orientação e informações sobre violência
+            contra a mulher, ligue
+            <a href="tel:180">180</a>.
+          </p>
+
+          <p>
+            O VIVA é um projeto acadêmico e não realiza
+            atendimento emergencial. Confirme endereços,
+            contatos e horários nas fontes oficiais.
+          </p>
+        </div>
+
+      </aside>
+
+    </section>
+
+  </main>
+
+  <footer id="rodape"></footer>
+<script src="js/chatbot.js" defer></script>
 </body>
 </html>

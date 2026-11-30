@@ -13,7 +13,7 @@ const PAGINAS = [
 ];
 
 const NIVEIS_FONTE = [87.5, 100, 112.5, 125]; // porcentagem do tamanho do texto
-const NIVEL_PADRAO = 1;
+const NIVEL_PADRAO = 0;
 
 // Ícones reutilizáveis (cada página os chama com <use href="#i-nome">)
 const SPRITE = `
@@ -39,14 +39,7 @@ function montarTopo() {
         <span aria-hidden="true">•</span>
         <span>Orientação e atendimento: <strong>180</strong></span>
       </p>
-      <div class="topbar__ferramentas" role="group" aria-label="Acessibilidade">
-        <button type="button" class="ferramenta" data-acao="fonte-menor" aria-label="Diminuir o tamanho do texto">A−</button>
-        <button type="button" class="ferramenta ferramenta--padrao" data-acao="fonte-padrao" aria-label="Tamanho padrão do texto">A</button>
-        <button type="button" class="ferramenta" data-acao="fonte-maior" aria-label="Aumentar o tamanho do texto">A+</button>
-        <button type="button" class="ferramenta" data-acao="contraste" aria-pressed="false" aria-label="Alto contraste">
-          <svg class="icone" aria-hidden="true"><use href="#i-contraste"></use></svg>
-        </button>
-      </div>
+             
     </div>
   </div>`;
 }

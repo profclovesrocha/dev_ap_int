@@ -370,3 +370,57 @@ html.alto-contraste .botao--primario,
 html.alto-contraste .banner-menores { border: 2px solid #fff; }
 html.alto-contraste .rodape { border-top: 2px solid #fff; }
 html.alto-contraste .menu__link[aria-current="page"] { outline: 2px solid #fff; }
+/* AJUSTES DE CABEÇALHO PARA CELULAR */
+
+@media (max-width: 40rem) {
+  .topbar__emergencia {
+    font-size: 0.82rem;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .topbar__ferramentas {
+    gap: 0.25rem;
+  }
+
+  .ferramenta {
+    min-width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .cabecalho__interno {
+    gap: 0.6rem;
+  }
+
+  .marca__logo {
+    font-size: 2rem;
+  }
+
+  .cabecalho .botao--saida,
+  .menu__alternar {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .menu__link {
+    padding: 0.8rem;
+  }
+}
+/* Barra superior somente com informações de emergência */
+.topbar__interno {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3.125rem;
+}
+
+.topbar__emergencia {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.topbar__ferramentas {
+  display: none;
+}

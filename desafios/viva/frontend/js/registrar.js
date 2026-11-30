@@ -405,24 +405,12 @@ document.getElementById("copiar-protocolo").addEventListener(
   }
 );
 
-// Limpa as mensagens e o protocolo anterior ao recomeçar
-
-formulario.addEventListener("reset", function () {
-  mensagemEnvio.textContent = "";
-});
-
-document.getElementById("novo-registro").addEventListener(
-  "click",
-  function () {
-    document.getElementById("numero-protocolo").textContent = "";
-    mensagemCopia.textContent = "";
-  }
-);
-// 8. Limpeza do formulário
+// 8. Limpeza do formulário e início de um novo registro
 
 formulario.addEventListener("reset", function () {
   campos.forEach(limparErro);
 
+  mensagemEnvio.textContent = "";
   mensagemCep.textContent = "";
   contador.textContent = "0/500 caracteres";
 });
@@ -430,6 +418,9 @@ formulario.addEventListener("reset", function () {
 document.getElementById("novo-registro").addEventListener(
   "click",
   function () {
+    document.getElementById("numero-protocolo").textContent = "";
+    mensagemCopia.textContent = "";
+
     formulario.reset();
     mostrarEtapa(1);
   }

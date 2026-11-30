@@ -82,11 +82,17 @@
 /* Ilustração da cidade */
 
 .registro-lateral__arte {
-  min-height: 15rem;
+  width: 100%;
+  min-height: 18rem;
   margin-top: auto;
   background:
-    url("../img/rodape-recife.png")
-    center bottom / contain no-repeat;
+    linear-gradient(
+      to bottom,
+      var(--lilas-claro) 0%,
+      transparent 30%
+    ),
+    url("../img/registrar-hero.webp")
+    center bottom / cover no-repeat;
 }
 
 /* Área principal */

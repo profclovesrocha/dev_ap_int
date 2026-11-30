@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet shops perto de mim | PetAmigo Petshop</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="comum.css">
+<link rel="stylesheet" href="mapa.css">
+</head>
+<body>
+<main class="conteudo-mapa">
+  <h1 class="titulo-principal">Pet shops perto de mim</h1>
+  <p>Veja pet shops, lojas de banho e tosa e veterinários perto de você. Sua localização fica marcada no mapa; para pesquisar outro ponto, escolha um local manualmente.</p>
+
+  <div class="linha-controles">
+    <button class="botao botao-localizar" id="btnLocalizar" type="button">📍 Usar minha localização</button>
+    <button class="botao botao-escolher-local" id="btnEscolherLocal" type="button" aria-pressed="false">🗺️ Escolher local no mapa</button>
+    <label class="texto-distancia" for="raio">Distância
+      <select class="caixa-distancia" id="raio">
+        <option value="3000" selected>3 km</option>
+        <option value="5000">5 km</option>
+        <option value="10000">10 km</option>
+      </select>
+    </label>
+  </div>
+  <p class="dica-localizacao" id="dicaLocalizacao">Clique em “Escolher local no mapa” e depois no ponto desejado para buscar serviços por perto.</p>
+
+  <p class="mensagem-status" id="status" role="status" aria-live="polite"></p>
+
+  <div id="mapa" aria-label="Mapa com os pet shops próximos"></div>
+
+  <h2 class="subtitulo-resultados">Resultados</h2>
+  <div class="lista-resultados" id="lista"></div>
+  <p class="creditos-mapa">Lugares: © colaboradores do OpenStreetMap. Imagens do mapa: Esri.</p>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="comum.js"></script>
+<script src="mapa.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil | PetAmigo Petshop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="comum.css">
+  <link rel="stylesheet" href="loja.css">
+</head>
+
+<body>
+  <main class="pagina">
+    <h1>Perfil</h1>
+    <p class="pagina__intro" id="statusConta">Você ainda não entrou em uma conta.</p>
+
+    <div class="acoes-loja">
+      <a class="botao" href="login.html" id="linkEntrar">Entrar</a>
+      <a class="botao botao--claro" href="cadastro.html" id="linkCadastro">Cadastre-se</a>
+      <button class="botao botao--claro" type="button" id="btnSairConta" hidden>Sair</button>
+    </div>
+
+    <form id="formPerfil" class="pagamento-form" style="margin-top: 24px;" hidden novalidate>
+      <div class="conta-card">
+        <h2>Meus dados</h2>
+        <div class="conta-grid">
+          <div class="conta-campo">
+            <label for="perfNome">Nome completo</label>
+            <input id="perfNome" name="nome" type="text" placeholder="Seu nome">
+          </div>
+
+          <div class="conta-campo">
+            <label for="perfEmail">E-mail</label>
+            <input id="perfEmail" name="email" type="email" disabled>
+          </div>
+
+          <div class="conta-campo">
+            <label for="perfNascimento">Data de nascimento</label>
+            <input id="perfNascimento" name="nascimento" type="date">
+          </div>
+
+          <div class="conta-campo">
+            <label for="perfTelefone">Telefone / WhatsApp</label>
+            <input id="perfTelefone" name="telefone" type="tel" placeholder="(81) 99999-9999">
+          </div>
+
+          <div class="conta-campo">
+            <label for="perfCep">CEP</label>
+            <input id="perfCep" name="cep" type="text" placeholder="00000-000">
+          </div>
+
+          <div class="conta-campo">
+            <label for="perfEndereco">Endereço (rua, número e bairro)</label>
+            <input id="perfEndereco" name="endereco" type="text" placeholder="Rua, número e bairro">
+          </div>
+        </div>
+
+        <h3 class="conta-secao">Dados do seu pet</h3>
+        <div class="conta-grid">
+          <div class="conta-campo">
+            <label for="perfPetNome">Nome do pet</label>
+            <input id="perfPetNome" name="petNome" type="text" placeholder="Ex.: Mel">
+          </div>
+
+          <div class="conta-campo">
+            <label for="perfPetPorte">Espécie / porte do pet</label>
+            <select id="perfPetPorte" name="petPorte">
+              <option value="">Selecione...</option>
+              <option value="Cachorro pequeno">Cachorro pequeno</option>
+              <option value="Cachorro médio/grande">Cachorro médio/grande</option>
+              <option value="Gato">Gato</option>
+              <option value="Outro / Ainda não tenho">Outro / Ainda não tenho</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="erroPerfil" class="conta-erro" aria-live="polite"></p>
+
+        <div class="acoes-loja">
+          <button class="botao" type="submit">Salvar dados</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script src="comum.js"></script>
+  <script src="perfil.js"></script>
+</body>
+
+</html>

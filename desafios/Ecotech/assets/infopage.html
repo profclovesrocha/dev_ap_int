@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Explore histórias e notícias ambientais dos sete continentes com a EcoTech."
+        />
+        <title>EcoTech — Natureza e exploração global</title>
+        <link rel="icon" href="images/logo/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Montserrat:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="infopage.css" />
+    </head>
+    <body>
+        <div class="splash" aria-hidden="true">
+            <img src="images/logo/logo.png" alt="" />
+        </div>
+
+        <header class="header reveal">
+            <a href="infopage.html" class="header__brand" aria-label="EcoTech — início">
+                <img src="images/logo/logo.png" alt="" aria-hidden="true" />
+                <span>EcoTech</span>
+            </a>
+
+            <nav class="header__nav" aria-label="Navegação principal">
+                <svg
+                    class="header__icon"
+                    width="14"
+                    height="10"
+                    viewBox="0 0 14 10"
+                    aria-hidden="true"
+                >
+                    <rect x="0" y="4" width="2" height="6" />
+                    <rect x="4" y="0" width="2" height="10" />
+                    <rect x="8" y="3" width="2" height="7" />
+                    <rect x="12" y="5" width="2" height="5" />
+                </svg>
+                <a href="../index.html" class="header__link">Home</a>
+                <button
+                    type="button"
+                    class="header__link header__menu-toggle"
+                    id="menu-toggle"
+                    aria-controls="site-menu"
+                    aria-expanded="false"
+                >
+                    Menu
+                </button>
+            </nav>
+
+            <nav class="site-menu" id="site-menu" aria-label="Atalhos da página" hidden>
+                <a href="#inicio" class="site-menu__link">Natureza</a>
+                <a href="#explorador" class="site-menu__link">Exploração global</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" id="inicio" aria-labelledby="hero-title">
+                <div class="gallery">
+                    <figure class="gallery__item gallery__item--side reveal">
+                        <img src="images/img1.jpg" alt="Girafa na natureza" />
+                    </figure>
+                    <figure class="gallery__item gallery__item--main reveal">
+                        <img src="images/img2.jpg" alt="Floresta com luz natural" />
+                    </figure>
+                    <figure class="gallery__item gallery__item--side reveal">
+                        <img src="images/img3.jpg" alt="Paisagem de tundra coberta de neve" />
+                    </figure>
+                </div>
+
+                <div class="hero__text reveal reveal--up">
+                    <p class="hero__eyebrow">Apenas um lar</p>
+                    <h1 class="hero__title" id="hero-title">Natureza</h1>
+                    <p class="hero__description">
+                        A natureza é a nossa casa, e precisamos cuidar dela. A preservação do meio
+                        ambiente é essencial para garantir a sobrevivência de todas as espécies,
+                        incluindo a nossa.
+                    </p>
+                </div>
+            </section>
+
+            <section
+                class="continentes"
+                id="explorador"
+                aria-labelledby="continentes-heading"
+                data-continent-explorer
+            >
+                <div class="continentes__container">
+                    <div class="continentes__masthead">
+                        <p class="continentes__eyebrow">
+                            <span>Part 02</span>
+                            <span class="continentes__eyebrow-rule" aria-hidden="true"></span>
+                            Exploração global
+                        </p>
+                        <div class="continentes__counter" aria-label="Posição do continente">
+                            <span data-current-index>01</span>
+                            <span aria-hidden="true">/</span>
+                            <span>07</span>
+                        </div>
+                    </div>
+
+                    <div class="continentes__layout">
+                        <aside class="continentes__intro">
+                            <h2 class="continentes__title" id="continentes-heading">
+                                América do Sul
+                            </h2>
+                            <p class="continentes__description" data-continent-description>
+                                Florestas tropicais, grandes rios e ecossistemas diversos convivem
+                                com desafios de conservação em toda a região.
+                            </p>
+
+                            <div
+                                class="continentes__mapa"
+                                data-map
+                                role="img"
+                                aria-label="Mapa-múndi. América do Sul selecionada."
+                            >
+                                <img
+                                    class="continentes__map-fallback"
+                                    src="images/world-map.svg"
+                                    alt=""
+                                    aria-hidden="true"
+                                />
+                                <span class="continentes__map-marker" aria-hidden="true"></span>
+                            </div>
+                            <p class="continentes__map-credit">
+                                Mapa: Natural Earth ·
+                                <a
+                                    href="https://github.com/melenaos/Menelabs.VectorAtlas"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Menelabs VectorAtlas
+                                </a>
+                                ·
+                                <a
+                                    href="https://creativecommons.org/licenses/by/4.0/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    CC BY 4.0
+                                </a>
+                            </p>
+                            <a class="continentes__explore-link" href="#noticias-continentais">
+                                Explore as notícias <span aria-hidden="true">→</span>
+                            </a>
+                        </aside>
+
+                        <div class="continentes__content" id="noticias-continentais">
+                            <div class="continentes__controls">
+                                <p class="continentes__results-label">Notícias ambientais</p>
+                                <div
+                                    class="continentes__arrows"
+                                    aria-label="Navegar entre continentes"
+                                >
+                                    <button
+                                        class="continentes__arrow"
+                                        type="button"
+                                        data-previous
+                                        aria-label="Continente anterior"
+                                    >
+                                        <span aria-hidden="true">‹</span>
+                                    </button>
+                                    <button
+                                        class="continentes__arrow"
+                                        type="button"
+                                        data-next
+                                        aria-label="Próximo continente"
+                                    >
+                                        <span aria-hidden="true">›</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div
+                                class="continentes__stories"
+                                data-stories
+                                aria-live="polite"
+                                aria-busy="true"
+                                tabindex="0"
+                                aria-label="Notícias do continente selecionado. Use as setas do teclado para mudar de continente."
+                            >
+                                <p class="continentes__message" role="status">
+                                    Carregando notícias ambientais…
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="continentes__footer">
+                        <nav class="continentes__nav" aria-label="Selecionar continente">
+                            <span class="continentes__globe" aria-hidden="true">◎</span>
+                            <button
+                                type="button"
+                                class="continentes__nav-button is-active"
+                                data-continent-index="0"
+                                aria-pressed="true"
+                            >
+                                América do Sul
+                            </button>
+                            <button
+                                type="button"
+                                class="continentes__nav-button"
+                                data-continent-index="1"
+                                aria-pressed="false"
+                            >
+                                América do Norte
+                            </button>
+                            <button
+                                type="button"
+                                class="continentes__nav-button"
+                                data-continent-index="2"
+                                aria-pressed="false"
+                            >
+                                África
+                            </button>
+                            <button
+                                type="button"
+                                class="continentes__nav-button"
+                                data-continent-index="3"
+                                aria-pressed="false"
+                            >
+                                Ásia
+                            </button>
+                            <button
+                                type="button"
+                                class="continentes__nav-button"
+                                data-continent-index="4"
+                                aria-pressed="false"
+                            >
+                                Europa
+                            </button>
+                            <button
+                                type="button"
+                                class="continentes__nav-button"
+                                data-continent-index="5"
+                                aria-pressed="false"
+                            >
+                                Oceania
+                            </button>
+                            <button
+                                type="button"
+                                class="continentes__nav-button"
+                                data-continent-index="6"
+                                aria-pressed="false"
+                            >
+                                Antártida
+                            </button>
+                        </nav>
+
+                        <div
+                            class="continentes__progress"
+                            role="progressbar"
+                            aria-label="Progresso pelos continentes"
+                            aria-valuemin="1"
+                            aria-valuemax="7"
+                            aria-valuenow="1"
+                            data-progress
+                        >
+                            <span class="continentes__progress-fill" data-progress-fill></span>
+                        </div>
+                    </div>
+
+                    <p class="continentes__source-note">
+                        Notícias selecionadas manualmente. Clique em um título para abrir a fonte
+                        original.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <script src="data/noticias.js" defer></script>
+        <script src="js/infopage.js" defer></script>
+    </body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça o EcoTech, um projeto de tecnologia e conscientização ambiental.">
+   
+    <title>Sobre | EcoTech</title>
+    <link rel="icon" href="images/logo/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="sobre.css">
+</head>  
+<body>
+   
+    <!-- NAVEGAÇÃO -->
+    <header class="navbar">
+        <a href="../index.html" class="logo">EcoTech<span>.</span></a>
+        
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links">
+            <a href="../index.html">HOME</a>
+            <a href="sobre.html" class="active">SOBRE</a>
+            <a href="../index.html#chat-form">MENU</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- BANNER PRINCIPAL -->
+        <section class="hero">
+
+            <div class="hero-image"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <span class="eyebrow">TECNOLOGIA • CONSCIÊNCIA • NATUREZA</span>
+
+                <h1>
+                    CONHECER PARA<br>
+                    <span>TRANSFORMAR.</span>
+                </h1>
+
+                <p>
+                    Tecnologia e conhecimento unidos em favor
+                    de um futuro mais sustentável.
+                </p>
+
+                <a href="#sobre" class="hero-button">
+                    CONHEÇA NOSSO PROJETO
+                    <span>↘</span>
+                </a>
+            </div>
+
+            <div class="hero-side-text">
+                ABOUT ECOTECH — 2026
+            </div>
+
+            <div class="hero-indicator">
+                <span></span>
+                SOBRE O PROJETO
+            </div>
+
+        </section>
+
+        <!-- INTRODUÇÃO -->
+        <section class="about-section" id="sobre">
+
+            <div class="section-label">
+                <span>01</span>
+                <span>O QUE É O ECOTECH?</span>
+                <div></div>
+            </div>
+
+            <div class="about-content">
+
+                <h2>
+                    A TECNOLOGIA<br>
+                    COMO ALIADA DO<br>
+                    <span>MEIO AMBIENTE.</span>
+                </h2>
+
+                <div class="about-description">
+                    <p>
+                        O EcoTech é um projeto que une tecnologia
+                        e conscientização ambiental por meio de
+                        um chatbot interativo.
+                    </p>
+
+                    <p>
+                        Nossa proposta é facilitar o acesso a
+                        informações sobre o meio ambiente,
+                        apresentando conteúdos sobre sustentabilidade,
+                        preservação da natureza e problemas ambientais
+                        de maneira simples e acessível.
+                    </p>
+
+                    <a href="#motivacoes" class="text-link">
+                        VEJA NOSSA MOTIVAÇÃO ↗
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MOTIVAÇÕES: DESENVOLVEREMOS NA PRÓXIMA ETAPA -->
+        <section class="motivation-section" id="motivacoes">
+            <div class="section-label">
+                <span>02</span>
+                <span>NOSSAS MOTIVAÇÕES</span>
+                <div></div>
+            </div>
+
+            <h2>O CONHECIMENTO É O PRIMEIRO PASSO PARA A MUDANÇA.</h2>
+            <p>O EcoTech surgiu com a intenção de conscientizar a população sobre os problemas ambientais que afetam o nosso planeta, apresentando informações sobre suas principais causas e consequências, além de destacar maneiras de amenizar esses impactos. O projeto busca incentivar a reflexão sobre a importância da preservação ambiental e mostrar como atitudes conscientes podem contribuir para a construção de um futuro mais sustentável. Por meio da tecnologia e do acesso à informação, queremos aproximar as pessoas das questões ambientais, estimulando o conhecimento e a adoção de práticas que ajudem a proteger o meio ambiente.</p>
+        </section>
+
+    </main>
+
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+</body>
+</html>

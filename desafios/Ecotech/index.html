@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>EcoTech</title>
+        <link rel="stylesheet" href="./style.css" />
+        <link rel="icon" href="./assets/images/logo/logo.png" />
+    </head>
+    <body>
+        <header>
+            <a href="./index.html" class="brand-link">
+                <img
+                    src="./assets/images/logo/logo.png"
+                    alt="Logo do EcoTech"
+                    width="48"
+                    height="48"
+                />
+                <h1>EcoTech</h1>
+            </a>
+        </header>
+
+        <main id="app" class="main-container">
+            <section class="text-content" aria-labelledby="sobre-titulo">
+                <h2 id="sobre-titulo">Apresentação</h2>
+                <p>
+                    O EcoTech é uma plataforma educativa que responde dúvidas sobre meio ambiente por meio de inteligência
+                    artificial. A ideia é simples: você pergunta do seu jeito e recebe uma resposta clara, sem precisar procurar
+                    em vários sites.
+                </p>
+                <p>
+                    Pequenas atitudes do dia a dia, como separar o lixo ou evitar o desperdício, fazem muita diferença quando mais
+                    pessoas participam.
+                </p>
+
+                <h2>Objetivos</h2>
+                <ul>
+                    <li>Responder dúvidas sobre meio ambiente em linguagem simples.</li>
+                    <li>Divulgar informações sobre reciclagem, descarte correto de resíduos e preservação da natureza.</li>
+                    <li>Incentivar o consumo consciente e hábitos mais responsáveis no dia a dia.</li>
+                    <li>Mostrar como pequenas atitudes ajudam a preservar o planeta.</li>
+                    <li>Usar a tecnologia como ferramenta de aprendizagem e conscientização.</li>
+                </ul>
+
+                <h2>Funcionamento</h2>
+                <ol>
+                    <li>O usuário digita sua dúvida no campo de pergunta.</li>
+                    <li>Em seguida, clica em Enviar.</li>
+                    <li>A inteligência artificial analisa a dúvida e escreve a resposta, que aparece na conversa.</li>
+                    <li>Se quiser, o usuário faz outra pergunta para se aprofundar no assunto.</li>
+                </ol>
+
+                <h2>Como otimizar sua pergunta</h2>
+                <ul>
+                    <li>Seja específico. Por exemplo: “Como descartar pilhas usadas?” funciona melhor do que “lixo”.</li>
+                    <li>Faça uma dúvida de cada vez.</li>
+                    <li>Use palavras simples, sem se preocupar com termos técnicos.</li>
+                </ul>
+
+                <h2>Público-alvo</h2>
+                <p>
+                    Estudantes, professores, famílias e todos os interessados em sustentabilidade. Não é preciso ter conhecimento
+                    prévio sobre o assunto.
+                </p>
+            </section>
+
+            <section id="chat-messages" ref="chatMessagesRef" class="respostas" aria-live="polite">
+                <div v-for="msg in messages" :key="msg.id" :class="['message-group', msg.sender]">
+                    <span class="message-label">{{ msg.label }}</span>
+                    <div :class="['message', msg.sender]">{{ msg.text }}</div>
+                </div>
+            </section>
+
+            <form
+                id="chat-form"
+                class="perguntas"
+                aria-label="Formulário de perguntas"
+                @submit.prevent="handleSubmit"
+            >
+                <label for="user-input" class="sr-only">
+                    Digite sua dúvida sobre meio ambiente
+                </label>
+                <input
+                    id="user-input"
+                    ref="userInputRef"
+                    type="text"
+                    v-model="userInput"
+                    placeholder="Digite sua dúvida sobre meio ambiente..."
+                    autocomplete="off"
+                    :disabled="isSending"
+                    required
+                />
+                <button type="submit" :disabled="isSending || !userInput.trim()">
+                    {{ isSending ? "Pensando..." : "Enviar" }}
+                </button>
+
+                <div class="sugestoes" role="group" aria-label="Perguntas de exemplo">
+                    <span class="sugestoes__titulo">Experimente perguntar</span>
+                    <button
+                        v-for="sugestao in sugestoes"
+                        :key="sugestao"
+                        type="button"
+                        class="sugestao"
+                        :disabled="isSending"
+                        @click="usarSugestao(sugestao)"
+                    >
+                        {{ sugestao }}
+                    </button>
+                </div>
+            </form>
+
+            <aside class="globe-container" aria-label="Globo interativo">
+                <div ref="globoRef" class="globo"></div>
+                <p class="globo-dica">Clique em um ponto para perguntar sobre ele</p>
+            </aside>
+
+            <div class="info-action">
+                <a href="./assets/infopage.html" class="infobtn"
+                    >Conheça mais sobre o Meio Ambiente.</a
+                >
+                <a href="./assets/sobre.html" class="infobtn">Conheça mais sobre nosso projeto.</a>
+            </div>
+        </main>
+
+        <footer>
+            <a href="https://github.com/briandevbr/Ecotech">Repositório</a>
+        </footer>
+
+        <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+        <script src="https://unpkg.com/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+        <script src="./assets/js/config.js"></script>
+        <script type="module" src="./assets/js/app.js"></script>
+    </body>
+</html>

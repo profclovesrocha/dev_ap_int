@@ -13,8 +13,9 @@
     <meta name="theme-color" content="#f6f6ef" />
     <meta name="color-scheme" content="light dark" />
     <title>BateriaLimpa | Reciclagem de lixo eletrônico</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/src/index.css" />
+
+    <!-- CSS vinculado na mesma pasta -->
+    <link rel="stylesheet" href="index.css" />
   </head>
   <body>
     <a class="skip-link" href="#conteudo" data-pt="Pular para o conteúdo" data-en="Skip to content">Pular para o conteúdo</a>
@@ -258,19 +259,20 @@
             <p data-pt="Obrigado por ajudar a construir uma cidade mais limpa. Analisaremos o local sugerido." data-en="Thank you for helping build a cleaner city. We will review the suggested location.">Obrigado por ajudar a construir uma cidade mais limpa. Analisaremos o local sugerido.</p>
             <button class="button button-secondary" id="new-suggestion" type="button" data-pt="Sugerir outro ponto" data-en="Suggest another location">Sugerir outro ponto</button>
           </div>
-          <form id="suggestion-form">
+          <form id="suggestion-form" method="post">
             <div class="form-heading"><span data-icon="map"></span><div><h3 data-pt="Sugira um novo ponto em Olinda" data-en="Suggest a new location in Olinda">Sugira um novo ponto em Olinda</h3><p data-pt="Leva menos de 2 minutos." data-en="It takes less than 2 minutes.">Leva menos de 2 minutos.</p></div></div>
             <div class="field-row">
-              <label><span data-pt="Seu nome" data-en="Your name">Seu nome</span><div class="input-wrap"><span data-icon="user"></span><input name="name" required minlength="3" autocomplete="name" data-placeholder-pt="Como podemos te chamar?" data-placeholder-en="What should we call you?" placeholder="Como podemos te chamar?" /></div></label>
-              <label><span data-pt="Seu e-mail" data-en="Your email">Seu e-mail</span><div class="input-wrap"><span data-icon="mail"></span><input name="email" type="email" required autocomplete="email" placeholder="voce@email.com" /></div></label>
+              <label><span data-pt="Seu nome" data-en="Your name">Seu nome</span><div class="input-wrap"><span data-icon="user"></span><input name="name" maxlength="120" required minlength="3" autocomplete="name" data-placeholder-pt="Como podemos te chamar?" data-placeholder-en="What should we call you?" placeholder="Como podemos te chamar?" /></div></label>
+              <label><span data-pt="Seu e-mail" data-en="Your email">Seu e-mail</span><div class="input-wrap"><span data-icon="mail"></span><input name="email" maxlength="254" type="email" required autocomplete="email" placeholder="voce@email.com" /></div></label>
             </div>
             <div class="field-row">
-              <label><span data-pt="Nome do local sugerido" data-en="Suggested place name">Nome do local sugerido</span><div class="input-wrap"><span data-icon="map"></span><input name="place" required minlength="3" data-placeholder-pt="Ex.: mercado, escola ou loja" data-placeholder-en="E.g. market, school, or store" placeholder="Ex.: mercado, escola ou loja" /></div></label>
-              <label><span data-pt="Bairro em Olinda" data-en="Neighborhood in Olinda">Bairro em Olinda</span><div class="input-wrap"><span data-icon="pin"></span><input name="neighborhood" required minlength="3" autocomplete="address-level3" placeholder="Ex.: Casa Caiada" /></div></label>
+              <label><span data-pt="Nome do local sugerido" data-en="Suggested place name">Nome do local sugerido</span><div class="input-wrap"><span data-icon="map"></span><input name="place" maxlength="160" required minlength="3" data-placeholder-pt="Ex.: mercado, escola ou loja" data-placeholder-en="E.g. market, school, or store" placeholder="Ex.: mercado, escola ou loja" /></div></label>
+              <label><span data-pt="Bairro em Olinda" data-en="Neighborhood in Olinda">Bairro em Olinda</span><div class="input-wrap"><span data-icon="pin"></span><input name="neighborhood" maxlength="100" required minlength="3" autocomplete="address-level3" placeholder="Ex.: Casa Caiada" /></div></label>
             </div>
-            <label><span data-pt="Telefone" data-en="Phone">Telefone</span><div class="input-wrap"><span data-icon="phone"></span><input name="phone" type="tel" required pattern="[\d\s()+-]{10,}" autocomplete="tel" placeholder="(00) 00000-0000" /></div></label>
-            <label><span data-pt="Endereço do ponto indicado" data-en="Suggested location address">Endereço do ponto indicado</span><div class="input-wrap"><span data-icon="pin"></span><input name="address" required minlength="8" autocomplete="street-address" data-placeholder-pt="Rua e número, Olinda — PE" data-placeholder-en="Street and number, Olinda — PE" placeholder="Rua e número, Olinda — PE" /></div></label>
+            <label><span data-pt="Telefone" data-en="Phone">Telefone</span><div class="input-wrap"><span data-icon="phone"></span><input name="phone" maxlength="20" type="tel" required pattern="\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}" autocomplete="tel" placeholder="(00) 00000-0000" /></div></label>
+            <label><span data-pt="Endereço do ponto indicado" data-en="Suggested location address">Endereço do ponto indicado</span><div class="input-wrap"><span data-icon="pin"></span><input name="address" maxlength="250" required minlength="8" autocomplete="street-address" data-placeholder-pt="Rua e número, Olinda — PE" data-placeholder-en="Street and number, Olinda — PE" placeholder="Rua e número, Olinda — PE" /></div></label>
             <button class="button button-submit" type="submit"><span data-pt="Enviar indicação" data-en="Submit suggestion">Enviar indicação</span><span data-icon="arrow"></span></button>
+            <p id="suggestion-error" role="alert" hidden data-pt="Não foi possível confirmar o envio. Confira os dados e tente novamente." data-en="We could not confirm the submission. Check your details and try again.">Não foi possível confirmar o envio. Confira os dados e tente novamente.</p>
             <small class="privacy"><span data-icon="shield"></span><span data-pt="Seus dados serão usados apenas para validar esta indicação." data-en="Your data will only be used to validate this suggestion.">Seus dados serão usados apenas para validar esta indicação.</span></small>
           </form>
         </div>
@@ -283,11 +285,46 @@
       <span>© <span id="year"></span> BateriaLimpa</span>
     </footer>
 
+
+    <!-- Widget Flutuante do Assistente Virtual -->
+    <div class="assistente-widget">
+      <div class="assistente-janela" id="assistente-janela" hidden>
+        <div class="assistente-topo">
+          <div>
+            <strong>Assistente Virtual</strong>
+            <small>BateriaLimpa</small>
+          </div>
+          <button type="button" id="assistente-fechar" aria-label="Fechar chat">✕</button>
+        </div>
+
+        <div class="assistente-mensagens" id="assistente-mensagens">
+          <div class="msg-bot">
+            Olá! Sou o Assistente Virtual do BateriaLimpa. Pergunte sobre pontos de coleta em Olinda, custos ou como apagar os dados do aparelho.
+          </div>
+        </div>
+
+        <div class="assistente-rodape">
+          <input
+            type="text"
+            id="assistente-input"
+            placeholder="Digite sua dúvida..."
+            autocomplete="off"
+          />
+          <button type="button" id="assistente-enviar">Enviar</button>
+        </div>
+      </div>
+
+      <button type="button" class="assistente-btn-flutuante" id="assistente-toggle" aria-label="Abrir chat com o Assistente Virtual">
+        💬 Tirar dúvidas
+      </button>
+    </div>
+
+
     <button class="back-to-top" type="button" aria-label="Voltar ao início">
       <span data-icon="arrow" aria-hidden="true"></span>
       <span class="sr-only" data-pt="Voltar ao início" data-en="Back to top">Voltar ao início</span>
     </button>
 
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="main.js"></script>
   </body>
 </html>

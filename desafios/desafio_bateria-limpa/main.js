@@ -256,14 +256,50 @@ document.querySelector("#clear-search")?.addEventListener("click", () => {
 
 const form = document.querySelector("#suggestion-form")
 const successState = document.querySelector("#success-state")
+const suggestionError = document.querySelector("#suggestion-error")
+const submitSuggestion = form?.querySelector('button[type="submit"]')
+const suggestionInputs = form?.querySelectorAll("input")
 
-form?.addEventListener("submit", (event) => {
+// Seleciona o endereço do Flask conforme o ambiente.
+const API_BASE_URL =
+  ["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://127.0.0.1:5000"
+    : "https://project-chatbot-py.onrender.com"
+
+let pendingSuggestion
+
+form?.addEventListener("submit", async (event) => {
   event.preventDefault()
-  if (!form.reportValidity()) return
-  form.reset()
-  form.hidden = true
-  if (successState) successState.hidden = false
-  successState?.focus()
+  if (submitSuggestion.disabled || !form.reportValidity()) return
+
+  const fields = Object.fromEntries(new FormData(form))
+  const serializedFields = JSON.stringify(fields)
+  suggestionError.hidden = true
+  submitSuggestion.disabled = true
+  suggestionInputs.forEach((input) => { input.readOnly = true })
+
+  try {
+    if (pendingSuggestion?.serializedFields !== serializedFields) {
+      pendingSuggestion = { serializedFields, id: crypto.randomUUID() }
+    }
+    const response = await fetch(`${API_BASE_URL}/api/suggestions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...fields, request_id: pendingSuggestion.id }),
+    })
+    if (!response.ok) throw new Error("O servidor recusou a indicação.")
+
+    pendingSuggestion = undefined
+    form.reset()
+    form.hidden = true
+    if (successState) successState.hidden = false
+    successState?.focus()
+  } catch {
+    suggestionError.hidden = false
+  } finally {
+    submitSuggestion.disabled = false
+    suggestionInputs.forEach((input) => { input.readOnly = false })
+  }
 })
 
 document.querySelector("#new-suggestion")?.addEventListener("click", () => {
@@ -363,3 +399,51 @@ applyTheme(theme)
 translatePage(language)
 initializeReveals()
 initializeActiveNavigation()
+
+
+const btnToggleChat = document.getElementById('assistente-toggle');
+const janelaChat = document.getElementById('assistente-janela');
+const btnFecharChat = document.getElementById('assistente-fechar');
+const caixaMensagens = document.getElementById('assistente-mensagens');
+const inputChat = document.getElementById('assistente-input');
+const btnEnviarChat = document.getElementById('assistente-enviar');
+
+btnToggleChat.addEventListener('click', () => {
+  janelaChat.hidden = !janelaChat.hidden;
+  if (!janelaChat.hidden) inputChat.focus();
+});
+
+btnFecharChat.addEventListener('click', () => {
+  janelaChat.hidden = true;
+});
+
+async function enviarMensagemAssistente() {
+  const texto = inputChat.value.trim();
+  if (!texto) return;
+
+  caixaMensagens.innerHTML += `<div class="msg-usuario">${texto}</div>`;
+  inputChat.value = '';
+  caixaMensagens.scrollTop = caixaMensagens.scrollHeight;
+
+  try {
+    const resposta = await fetch(`${API_BASE_URL}/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mensagem: texto })
+    });
+
+
+    const dados = await resposta.json();
+    caixaMensagens.innerHTML += `<div class="msg-bot">${dados.resposta}</div>`;
+  } catch (erro) {
+    console.error('Erro na conexão com o Flask:', erro);
+    caixaMensagens.innerHTML += `<div class="msg-bot">Não consegui falar com o servidor Python. Verifique se o app.py está rodando!</div>`;
+  }
+
+  caixaMensagens.scrollTop = caixaMensagens.scrollHeight;
+}
+
+btnEnviarChat.addEventListener('click', enviarMensagemAssistente);
+inputChat.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') enviarMensagemAssistente();
+});

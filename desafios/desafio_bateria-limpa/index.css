@@ -543,6 +543,136 @@ footer p, footer > span { margin: 0; color: #71847d; font-size: 11px; }
   .scroll-cue { display: none; }
 }
 
+.assistente-widget {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 1000;
+  font-family: inherit;
+}
+
+.assistente-btn-flutuante {
+  background: #1b6b43;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.assistente-btn-flutuante:hover {
+  background: #145333;
+  transform: translateY(-2px);
+}
+
+.assistente-janela {
+  width: 330px;
+  max-width: calc(100vw - 2.5rem);
+  background: #ffffff;
+  color: #1c2420;
+  border-radius: 16px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(27, 107, 67, 0.2);
+}
+
+.assistente-topo {
+  background: #1b6b43;
+  color: #ffffff;
+  padding: 0.9rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.assistente-topo strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.assistente-topo small {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.assistente-topo button {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.assistente-mensagens {
+  height: 260px;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background: #f6f6ef;
+}
+
+.msg-bot,
+.msg-usuario {
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  max-width: 85%;
+}
+
+.msg-bot {
+  background: #ffffff;
+  color: #1c2420;
+  align-self: flex-start;
+  border: 1px solid #e2e5de;
+}
+
+.msg-usuario {
+  background: #1b6b43;
+  color: #ffffff;
+  align-self: flex-end;
+}
+
+.assistente-rodape {
+  display: flex;
+  padding: 0.6rem;
+  gap: 0.5rem;
+  background: #ffffff;
+  border-top: 1px solid #e2e5de;
+}
+
+.assistente-rodape input {
+  flex: 1;
+  border: 1px solid #cfd5cc;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.assistente-rodape input:focus {
+  border-color: #1b6b43;
+}
+
+.assistente-rodape button {
+  background: #1b6b43;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+
 @media (hover: none) and (pointer: coarse) {
   .button, .main-nav a, .menu-button, .back-to-top { min-height: 44px; }
   .faq-list summary { min-height: 52px; }

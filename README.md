@@ -84,6 +84,7 @@
 - Eduardo Willian
 - Carlos Henrique Rocha de Abreu
 - Pedro Madson Queiroz Aragão Mota
+- Daniel Matias Padrão
 
 # GROUPS / PROJECTS / CHALLENGES
 1. Sofia M, João C, G Luciano, Thiago C, Victor D, Diego B
